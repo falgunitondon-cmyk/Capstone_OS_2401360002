@@ -1,0 +1,14 @@
+# Dynamic partitions: 1200 units of memory
+memory 1200
+alloc A 300
+alloc B 150
+alloc C 260
+alloc D 120
+free B
+alloc E 100
+free D
+alloc F 70
+alloc G 240
+free A
+alloc H 190
+alloc I 280

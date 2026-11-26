@@ -1,0 +1,2 @@
+# Reference string that exhibits Belady's anomaly under FIFO (3 frames vs 4 frames)
+2 3 4 5 2 3 6 2 3 4 5 6

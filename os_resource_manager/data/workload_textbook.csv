@@ -1,0 +1,7 @@
+# Classic 5-process example (arrival, burst) used for hand verification
+pid,arrival,burst,priority
+P1,0,10,3
+P2,1,5,1
+P3,3,3,2
+P4,6,7,4
+P5,9,4,2

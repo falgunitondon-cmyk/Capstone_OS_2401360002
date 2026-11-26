@@ -1,0 +1,7 @@
+{
+  "description": "Textbook modified: 200 cylinders, head at 60",
+  "cylinders": 200,
+  "head": 60,
+  "direction": "up",
+  "requests": [98, 183, 41, 122, 14, 124, 70, 67]
+}

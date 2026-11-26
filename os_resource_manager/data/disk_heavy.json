@@ -1,0 +1,7 @@
+{
+  "description": "Heavy workload: 200 cylinders, head at 100",
+  "cylinders": 200,
+  "head": 100,
+  "direction": "up",
+  "requests": [72, 155, 80, 168, 90, 140, 110, 185, 125, 15, 12, 48, 105, 22, 8]
+}

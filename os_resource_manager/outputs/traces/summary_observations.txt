@@ -1,0 +1,33 @@
+OS Resource Manager - summary of observations
+================================================
+
+[CPU scheduling]
+workload_textbook: lowest average waiting = SRTF (5.8); best response = SRTF (2.0); FCFS waiting = 9.8.
+workload_mixed: lowest average waiting = SRTF (9.33); best response = RR(q=4) (5.0); FCFS waiting = 14.67.
+workload_convoy: lowest average waiting = SRTF (4.67); best response = SRTF (1.67); FCFS waiting = 32.0.
+
+[Memory]
+pages_textbook @3 frames: FIFO=16, LRU=15, OPT=11, CLOCK=16; fewest faults = OPT.
+pages_belady @3 frames: FIFO=9, LRU=10, OPT=7, CLOCK=9; fewest faults = OPT.
+pages_locality @3 frames: FIFO=26, LRU=20, OPT=17, CLOCK=26; fewest faults = OPT.
+Belady's anomaly detected under FIFO = True; faults for 1..7 frames = [12, 12, 9, 10, 5, 5, 5].
+Allocation: first-fit failed=1 frag=47.06%; best-fit failed=1 frag=47.06%; worst-fit failed=2 frag=55.17%
+
+[Deadlock]
+P1 requests [1, 0, 1]: DENIED - Granting would leave the system in an UNSAFE state.
+P3 requests [0, 1, 0]: GRANTED - Safe - request granted. (safe sequence: P3 -> P4 -> P1 -> P2 -> P0)
+P4 requests [3, 3, 0]: DENIED - Resources not available - process must wait.
+P2 requests [5, 0, 0]: DENIED - Resources not available - process must wait.
+banker_unsafe.json safe = False
+Detection deadlock_none: deadlocked = none; completion order = P0 -> P2 -> P3 -> P4 -> P1
+Detection deadlock_present: deadlocked = ['P1', 'P2', 'P3', 'P4']; completion order = P0
+
+[Storage]
+disk_textbook: FCFS=621, SSTF=292, SCAN=324, C-SCAN=379, LOOK=292, C-LOOK=319; lowest movement = SSTF / LOOK.
+disk_heavy: FCFS=870, SSTF=262, SCAN=290, C-SCAN=388, LOOK=262, C-LOOK=344; lowest movement = SSTF / LOOK.
+
+[Host snapshot collected by Bash (sysinfo.sh)]
+note = unavailable (bash is not available on this system.)
+
+[Activity-log summary computed by Bash (log_summary.sh)]
+note = unavailable (bash is not available on this system.)

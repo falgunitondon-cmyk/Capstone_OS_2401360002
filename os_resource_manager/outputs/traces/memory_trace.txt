@@ -1,0 +1,381 @@
+##### Dataset: pages_textbook (20 references) #####
+
+== Page replacement: FIFO, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 1   | 1      | FAULT  |         |
+| 2   | 1 2    | FAULT  |         |
+| 3   | 1 2 3  | FAULT  |         |
+| 4   | 2 3 4  | FAULT  | 1       |
+| 2   | 2 3 4  | hit    |         |
+| 1   | 3 4 1  | FAULT  | 2       |
+| 5   | 4 1 5  | FAULT  | 3       |
+| 6   | 1 5 6  | FAULT  | 4       |
+| 2   | 5 6 2  | FAULT  | 1       |
+| 1   | 6 2 1  | FAULT  | 5       |
+| 2   | 6 2 1  | hit    |         |
+| 3   | 2 1 3  | FAULT  | 6       |
+| 7   | 1 3 7  | FAULT  | 2       |
+| 6   | 3 7 6  | FAULT  | 1       |
+| 3   | 3 7 6  | hit    |         |
+| 2   | 7 6 2  | FAULT  | 3       |
+| 1   | 6 2 1  | FAULT  | 7       |
+| 2   | 6 2 1  | hit    |         |
+| 3   | 2 1 3  | FAULT  | 6       |
+| 6   | 1 3 6  | FAULT  | 2       |
++-----+--------+--------+---------+
+Faults=16  Hits=4  Hit ratio=20.00%
+
+== Page replacement: LRU, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 1   | 1      | FAULT  |         |
+| 2   | 1 2    | FAULT  |         |
+| 3   | 1 2 3  | FAULT  |         |
+| 4   | 4 2 3  | FAULT  | 1       |
+| 2   | 4 2 3  | hit    |         |
+| 1   | 4 2 1  | FAULT  | 3       |
+| 5   | 5 2 1  | FAULT  | 4       |
+| 6   | 5 6 1  | FAULT  | 2       |
+| 2   | 5 6 2  | FAULT  | 1       |
+| 1   | 1 6 2  | FAULT  | 5       |
+| 2   | 1 6 2  | hit    |         |
+| 3   | 1 3 2  | FAULT  | 6       |
+| 7   | 7 3 2  | FAULT  | 1       |
+| 6   | 7 3 6  | FAULT  | 2       |
+| 3   | 7 3 6  | hit    |         |
+| 2   | 2 3 6  | FAULT  | 7       |
+| 1   | 2 3 1  | FAULT  | 6       |
+| 2   | 2 3 1  | hit    |         |
+| 3   | 2 3 1  | hit    |         |
+| 6   | 2 3 6  | FAULT  | 1       |
++-----+--------+--------+---------+
+Faults=15  Hits=5  Hit ratio=25.00%
+
+== Page replacement: OPT, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 1   | 1      | FAULT  |         |
+| 2   | 1 2    | FAULT  |         |
+| 3   | 1 2 3  | FAULT  |         |
+| 4   | 1 2 4  | FAULT  | 3       |
+| 2   | 1 2 4  | hit    |         |
+| 1   | 1 2 4  | hit    |         |
+| 5   | 1 2 5  | FAULT  | 4       |
+| 6   | 1 2 6  | FAULT  | 5       |
+| 2   | 1 2 6  | hit    |         |
+| 1   | 1 2 6  | hit    |         |
+| 2   | 1 2 6  | hit    |         |
+| 3   | 3 2 6  | FAULT  | 1       |
+| 7   | 3 7 6  | FAULT  | 2       |
+| 6   | 3 7 6  | hit    |         |
+| 3   | 3 7 6  | hit    |         |
+| 2   | 3 2 6  | FAULT  | 7       |
+| 1   | 3 2 1  | FAULT  | 6       |
+| 2   | 3 2 1  | hit    |         |
+| 3   | 3 2 1  | hit    |         |
+| 6   | 6 2 1  | FAULT  | 3       |
++-----+--------+--------+---------+
+Faults=11  Hits=9  Hit ratio=45.00%
+
+== Page replacement: CLOCK, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 1   | 1      | FAULT  |         |
+| 2   | 1 2    | FAULT  |         |
+| 3   | 1 2 3  | FAULT  |         |
+| 4   | 4 2 3  | FAULT  | 1       |
+| 2   | 4 2 3  | hit    |         |
+| 1   | 4 2 1  | FAULT  | 3       |
+| 5   | 4 5 1  | FAULT  | 2       |
+| 6   | 6 5 1  | FAULT  | 4       |
+| 2   | 6 5 2  | FAULT  | 1       |
+| 1   | 6 1 2  | FAULT  | 5       |
+| 2   | 6 1 2  | hit    |         |
+| 3   | 3 1 2  | FAULT  | 6       |
+| 7   | 3 1 7  | FAULT  | 2       |
+| 6   | 3 6 7  | FAULT  | 1       |
+| 3   | 3 6 7  | hit    |         |
+| 2   | 3 6 2  | FAULT  | 7       |
+| 1   | 1 6 2  | FAULT  | 3       |
+| 2   | 1 6 2  | hit    |         |
+| 3   | 1 3 2  | FAULT  | 6       |
+| 6   | 1 3 6  | FAULT  | 2       |
++-----+--------+--------+---------+
+Faults=16  Hits=4  Hit ratio=20.00%
+
+##### Dataset: pages_belady (12 references) #####
+
+== Page replacement: FIFO, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 2   | 2      | FAULT  |         |
+| 3   | 2 3    | FAULT  |         |
+| 4   | 2 3 4  | FAULT  |         |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 2   | 4 5 2  | FAULT  | 3       |
+| 3   | 5 2 3  | FAULT  | 4       |
+| 6   | 2 3 6  | FAULT  | 5       |
+| 2   | 2 3 6  | hit    |         |
+| 3   | 2 3 6  | hit    |         |
+| 4   | 3 6 4  | FAULT  | 2       |
+| 5   | 6 4 5  | FAULT  | 3       |
+| 6   | 6 4 5  | hit    |         |
++-----+--------+--------+---------+
+Faults=9  Hits=3  Hit ratio=25.00%
+
+== Page replacement: LRU, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 2   | 2      | FAULT  |         |
+| 3   | 2 3    | FAULT  |         |
+| 4   | 2 3 4  | FAULT  |         |
+| 5   | 5 3 4  | FAULT  | 2       |
+| 2   | 5 2 4  | FAULT  | 3       |
+| 3   | 5 2 3  | FAULT  | 4       |
+| 6   | 6 2 3  | FAULT  | 5       |
+| 2   | 6 2 3  | hit    |         |
+| 3   | 6 2 3  | hit    |         |
+| 4   | 4 2 3  | FAULT  | 6       |
+| 5   | 4 5 3  | FAULT  | 2       |
+| 6   | 4 5 6  | FAULT  | 3       |
++-----+--------+--------+---------+
+Faults=10  Hits=2  Hit ratio=16.67%
+
+== Page replacement: OPT, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 2   | 2      | FAULT  |         |
+| 3   | 2 3    | FAULT  |         |
+| 4   | 2 3 4  | FAULT  |         |
+| 5   | 2 3 5  | FAULT  | 4       |
+| 2   | 2 3 5  | hit    |         |
+| 3   | 2 3 5  | hit    |         |
+| 6   | 2 3 6  | FAULT  | 5       |
+| 2   | 2 3 6  | hit    |         |
+| 3   | 2 3 6  | hit    |         |
+| 4   | 4 3 6  | FAULT  | 2       |
+| 5   | 5 3 6  | FAULT  | 4       |
+| 6   | 5 3 6  | hit    |         |
++-----+--------+--------+---------+
+Faults=7  Hits=5  Hit ratio=41.67%
+
+== Page replacement: CLOCK, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 2   | 2      | FAULT  |         |
+| 3   | 2 3    | FAULT  |         |
+| 4   | 2 3 4  | FAULT  |         |
+| 5   | 5 3 4  | FAULT  | 2       |
+| 2   | 5 2 4  | FAULT  | 3       |
+| 3   | 5 2 3  | FAULT  | 4       |
+| 6   | 6 2 3  | FAULT  | 5       |
+| 2   | 6 2 3  | hit    |         |
+| 3   | 6 2 3  | hit    |         |
+| 4   | 6 4 3  | FAULT  | 2       |
+| 5   | 6 4 5  | FAULT  | 3       |
+| 6   | 6 4 5  | hit    |         |
++-----+--------+--------+---------+
+Faults=9  Hits=3  Hit ratio=25.00%
+
+##### Dataset: pages_locality (36 references) #####
+
+== Page replacement: FIFO, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 3   | 3      | FAULT  |         |
+| 4   | 3 4    | FAULT  |         |
+| 1   | 3 4 1  | FAULT  |         |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 4 1 2  | FAULT  | 3       |
+| 3   | 1 2 3  | FAULT  | 4       |
+| 4   | 2 3 4  | FAULT  | 1       |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 3   | 3 4 5  | hit    |         |
+| 4   | 3 4 5  | hit    |         |
+| 1   | 4 5 1  | FAULT  | 3       |
+| 3   | 5 1 3  | FAULT  | 4       |
+| 4   | 1 3 4  | FAULT  | 5       |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 5   | 4 2 5  | FAULT  | 3       |
+| 6   | 2 5 6  | FAULT  | 4       |
+| 7   | 5 6 7  | FAULT  | 2       |
+| 6   | 5 6 7  | hit    |         |
+| 7   | 5 6 7  | hit    |         |
+| 8   | 6 7 8  | FAULT  | 5       |
+| 6   | 6 7 8  | hit    |         |
+| 7   | 6 7 8  | hit    |         |
+| 9   | 7 8 9  | FAULT  | 6       |
+| 6   | 8 9 6  | FAULT  | 7       |
+| 7   | 9 6 7  | FAULT  | 8       |
+| 3   | 6 7 3  | FAULT  | 9       |
+| 4   | 7 3 4  | FAULT  | 6       |
+| 1   | 3 4 1  | FAULT  | 7       |
+| 2   | 4 1 2  | FAULT  | 3       |
+| 3   | 1 2 3  | FAULT  | 4       |
+| 4   | 2 3 4  | FAULT  | 1       |
+| 1   | 3 4 1  | FAULT  | 2       |
+| 2   | 4 1 2  | FAULT  | 3       |
++-----+--------+--------+---------+
+Faults=26  Hits=10  Hit ratio=27.78%
+
+== Page replacement: LRU, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 3   | 3      | FAULT  |         |
+| 4   | 3 4    | FAULT  |         |
+| 1   | 3 4 1  | FAULT  |         |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 3   | 3 4 5  | hit    |         |
+| 4   | 3 4 5  | hit    |         |
+| 1   | 3 4 1  | FAULT  | 5       |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 6   | 6 4 5  | FAULT  | 3       |
+| 7   | 6 7 5  | FAULT  | 4       |
+| 6   | 6 7 5  | hit    |         |
+| 7   | 6 7 5  | hit    |         |
+| 8   | 6 7 8  | FAULT  | 5       |
+| 6   | 6 7 8  | hit    |         |
+| 7   | 6 7 8  | hit    |         |
+| 9   | 6 7 9  | FAULT  | 8       |
+| 6   | 6 7 9  | hit    |         |
+| 7   | 6 7 9  | hit    |         |
+| 3   | 6 7 3  | FAULT  | 9       |
+| 4   | 4 7 3  | FAULT  | 6       |
+| 1   | 4 1 3  | FAULT  | 7       |
+| 2   | 4 1 2  | FAULT  | 3       |
+| 3   | 3 1 2  | FAULT  | 4       |
+| 4   | 3 4 2  | FAULT  | 1       |
+| 1   | 3 4 1  | FAULT  | 2       |
+| 2   | 2 4 1  | FAULT  | 3       |
++-----+--------+--------+---------+
+Faults=20  Hits=16  Hit ratio=44.44%
+
+== Page replacement: OPT, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 3   | 3      | FAULT  |         |
+| 4   | 3 4    | FAULT  |         |
+| 1   | 3 4 1  | FAULT  |         |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 3   | 3 4 5  | hit    |         |
+| 4   | 3 4 5  | hit    |         |
+| 1   | 3 4 1  | FAULT  | 5       |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 5   | 3 4 5  | FAULT  | 2       |
+| 6   | 3 4 6  | FAULT  | 5       |
+| 7   | 3 7 6  | FAULT  | 4       |
+| 6   | 3 7 6  | hit    |         |
+| 7   | 3 7 6  | hit    |         |
+| 8   | 8 7 6  | FAULT  | 3       |
+| 6   | 8 7 6  | hit    |         |
+| 7   | 8 7 6  | hit    |         |
+| 9   | 9 7 6  | FAULT  | 8       |
+| 6   | 9 7 6  | hit    |         |
+| 7   | 9 7 6  | hit    |         |
+| 3   | 3 7 6  | FAULT  | 9       |
+| 4   | 3 4 6  | FAULT  | 7       |
+| 1   | 3 4 1  | FAULT  | 6       |
+| 2   | 3 4 2  | FAULT  | 1       |
+| 3   | 3 4 2  | hit    |         |
+| 4   | 3 4 2  | hit    |         |
+| 1   | 1 4 2  | FAULT  | 3       |
+| 2   | 1 4 2  | hit    |         |
++-----+--------+--------+---------+
+Faults=17  Hits=19  Hit ratio=52.78%
+
+== Page replacement: CLOCK, 3 frames ==
++-----+--------+--------+---------+
+| Ref | Frames | Result | Evicted |
++-----+--------+--------+---------+
+| 3   | 3      | FAULT  |         |
+| 4   | 3 4    | FAULT  |         |
+| 1   | 3 4 1  | FAULT  |         |
+| 3   | 3 4 1  | hit    |         |
+| 4   | 3 4 1  | hit    |         |
+| 2   | 2 4 1  | FAULT  | 3       |
+| 3   | 2 3 1  | FAULT  | 4       |
+| 4   | 2 3 4  | FAULT  | 1       |
+| 5   | 5 3 4  | FAULT  | 2       |
+| 3   | 5 3 4  | hit    |         |
+| 4   | 5 3 4  | hit    |         |
+| 1   | 5 1 4  | FAULT  | 3       |
+| 3   | 5 1 3  | FAULT  | 4       |
+| 4   | 4 1 3  | FAULT  | 5       |
+| 2   | 4 2 3  | FAULT  | 1       |
+| 3   | 4 2 3  | hit    |         |
+| 4   | 4 2 3  | hit    |         |
+| 5   | 4 2 5  | FAULT  | 3       |
+| 6   | 6 2 5  | FAULT  | 4       |
+| 7   | 6 7 5  | FAULT  | 2       |
+| 6   | 6 7 5  | hit    |         |
+| 7   | 6 7 5  | hit    |         |
+| 8   | 6 7 8  | FAULT  | 5       |
+| 6   | 6 7 8  | hit    |         |
+| 7   | 6 7 8  | hit    |         |
+| 9   | 9 7 8  | FAULT  | 6       |
+| 6   | 9 6 8  | FAULT  | 7       |
+| 7   | 9 6 7  | FAULT  | 8       |
+| 3   | 3 6 7  | FAULT  | 9       |
+| 4   | 3 4 7  | FAULT  | 6       |
+| 1   | 3 4 1  | FAULT  | 7       |
+| 2   | 2 4 1  | FAULT  | 3       |
+| 3   | 2 3 1  | FAULT  | 4       |
+| 4   | 2 3 4  | FAULT  | 1       |
+| 1   | 1 3 4  | FAULT  | 2       |
+| 2   | 1 2 4  | FAULT  | 3       |
++-----+--------+--------+---------+
+Faults=26  Hits=10  Hit ratio=27.78%
+
+##### Contiguous allocation (data/alloc_ops.txt) #####
+
+== first-fit ==
+Used=860  Free=340  Utilization=71.67%  Holes=3  Largest hole=180  External fragmentation=47.06%
+Failed allocations: I
+Layout (start,size,name): [(0, 190, 'H'), (300, 100, 'E'), (450, 260, 'C'), (710, 70, 'F'), (780, 240, 'G')]
+Free holes (start,size): [(190, 110), (400, 50), (1020, 180)]
+
+== best-fit ==
+Used=860  Free=340  Utilization=71.67%  Holes=3  Largest hole=180  External fragmentation=47.06%
+Failed allocations: I
+Layout (start,size,name): [(0, 190, 'H'), (300, 100, 'E'), (450, 260, 'C'), (710, 70, 'F'), (780, 240, 'G')]
+Free holes (start,size): [(190, 110), (400, 50), (1020, 180)]
+
+== worst-fit ==
+Used=620  Free=580  Utilization=51.67%  Holes=3  Largest hole=260  External fragmentation=55.17%
+Failed allocations: G, I
+Layout (start,size,name): [(0, 190, 'H'), (450, 260, 'C'), (830, 100, 'E'), (930, 70, 'F')]
+Free holes (start,size): [(190, 260), (710, 120), (1000, 200)]

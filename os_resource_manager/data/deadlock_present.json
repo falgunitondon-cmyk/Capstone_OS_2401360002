@@ -1,0 +1,6 @@
+{
+  "description": "Detection example - P1..P4 are deadlocked (P2 requests one more B)",
+  "available":  [0, 0, 0],
+  "allocation": [[1,0,1],[2,1,0],[0,3,3],[1,1,2],[0,2,0]],
+  "request":    [[0,0,0],[1,0,2],[0,1,0],[0,1,0],[2,0,0]]
+}
